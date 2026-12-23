@@ -1,0 +1,15 @@
+# Add new services (prometheus, grafana) under "services:" later
+services:
+  app:
+    build: .                    # use the Dockerfile in this folder
+    ports:
+      - "3000:3000"             # host:container
+    environment:
+      - STUDENT_ID=20222022742
+    restart: unless-stopped     # restart after crashes/reboots
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
