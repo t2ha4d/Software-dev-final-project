@@ -140,8 +140,3 @@ Check runs in the repository's **Actions** tab. The image is under **Packages**.
   it is running, then run the command again.
 - **Dashboard is empty**: run `scripts/traffic.ps1` and wait 30 seconds. Check http://localhost:9090/targets
   shows `library-api` as UP.
-
-## AI usage
-
-Claude Code (Anthropic) wrote the code and configuration with the instructor's approval.
-I directed each stage, ran and checked everything, and can explain every file.
