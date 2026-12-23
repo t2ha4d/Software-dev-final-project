@@ -1,0 +1,13 @@
+groups:
+  - name: library-api
+    rules:
+      - alert: HighErrorRate
+        # share of 4xx/5xx requests in the last minute
+        expr: |
+          sum(rate(http_requests_total{status=~"[45].."}[1m]))
+            / sum(rate(http_requests_total[1m])) > 0.10
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 10% of requests failed (4xx/5xx) in the last minute"

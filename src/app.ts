@@ -3,8 +3,13 @@ import bookRoutes from "./routes/book.routes";
 import { notFound } from "./middlewares/notFound";
 import { errorHandler } from "./middlewares/errorHandler";
 import { requestLogger } from "./middlewares/requestLogger";
+import { metricsMiddleware } from "./middlewares/metrics";
+import { register } from "./utils/metrics";
 
 const app = express();
+
+// Collect Prometheus metrics for each request
+app.use(metricsMiddleware);
 
 // Log each request when it finishes
 app.use(requestLogger);
@@ -18,6 +23,12 @@ app.use("/books", bookRoutes);
 // Health check: is the server alive?
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", uptime: process.uptime() });
+});
+
+// Prometheus scrapes this endpoint
+app.get("/metrics", async (_req, res) => {
+  res.set("Content-Type", register.contentType);
+  res.send(await register.metrics());
 });
 
 // Unknown routes -> 404, then the global error handler (must be last)

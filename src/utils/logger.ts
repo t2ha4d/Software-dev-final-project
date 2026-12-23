@@ -6,7 +6,7 @@ function log(level: Level, message: string, extra: Record<string, unknown> = {})
     time: new Date().toISOString(),
     level,
     message,
-    student: process.env.STUDENT_ID || "YOUR_ID",
+    student: process.env.STUDENT_ID || "20222022742",
     ...extra,
   };
   const line = JSON.stringify(entry);

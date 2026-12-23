@@ -1,4 +1,4 @@
-# Add new services (prometheus, grafana) under "services:" later
+# Add new services under "services:"
 services:
   app:
     build: .                    # use the Dockerfile in this folder
@@ -13,3 +13,28 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:                    # config files from this repo
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"             # Grafana listens on 3000 inside, 3001 on my machine
+    environment:
+      # password comes from .env / shell, default "admin"
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro   # datasource + dashboard loader
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro   # dashboard JSON files
+    depends_on:
+      - prometheus
+    restart: unless-stopped

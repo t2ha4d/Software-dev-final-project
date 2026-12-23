@@ -44,3 +44,10 @@ test("POST /books with empty body returns 400", async () => {
   });
   assert.equal(res.status, 400);
 });
+
+test("GET /metrics returns 200 with http_requests_total", async () => {
+  await fetch(`${base}/books`); // make sure at least one request is counted
+  const res = await fetch(`${base}/metrics`);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /http_requests_total/);
+});
