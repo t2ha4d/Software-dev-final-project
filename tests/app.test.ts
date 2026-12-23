@@ -51,3 +51,8 @@ test("GET /metrics returns 200 with http_requests_total", async () => {
   assert.equal(res.status, 200);
   assert.match(await res.text(), /http_requests_total/);
 });
+
+test("GET /simulate-error returns 500", async () => {
+  const res = await fetch(`${base}/simulate-error`);
+  assert.equal(res.status, 500);
+});

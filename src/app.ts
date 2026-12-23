@@ -25,6 +25,11 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok", uptime: process.uptime() });
 });
 
+// Demo only: always fails, to show a real 500 and an error log
+app.get("/simulate-error", () => {
+  throw new Error("Simulated error for demo");
+});
+
 // Prometheus scrapes this endpoint
 app.get("/metrics", async (_req, res) => {
   res.set("Content-Type", register.contentType);

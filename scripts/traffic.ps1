@@ -19,6 +19,7 @@ for ($i = 1; $i -le 200; $i++) {
     8 { Send POST "/books" '{}' }                                     # 400
     9 { Send GET "/nothing-here" }                                    # 404
   }
+  if ($i % 40 -eq 0) { Send GET "/simulate-error" }                   # 5 real 500s
   Start-Sleep -Milliseconds 50
 }
 Write-Host "Done: 200 requests sent to $Base"

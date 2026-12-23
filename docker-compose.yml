@@ -37,4 +37,26 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro   # dashboard JSON files
     depends_on:
       - prometheus
+      - loki
     restart: unless-stopped
+
+  loki:
+    image: grafana/loki:latest
+    command: -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki          # keep logs between restarts
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:latest
+    command: run /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro   # lets Alloy read container logs
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+volumes:
+  loki-data:
